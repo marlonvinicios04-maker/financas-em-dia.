@@ -10,13 +10,28 @@ android {
         applicationId 'br.app.minhasdividas'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        // número da versão sobe sozinho a cada compilação no GitHub
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '2.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    // assinatura fixa: permite instalar atualizações por cima, sem perder os dados
+    signingConfigs {
+        fixa {
+            storeFile file('minhasdividas.jks')
+            storePassword 'minhasdividas'
+            keyAlias 'minhasdividas'
+            keyPassword 'minhasdividas'
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.fixa
+        }
         release {
             minifyEnabled false
+            signingConfig signingConfigs.fixa
         }
     }
 
